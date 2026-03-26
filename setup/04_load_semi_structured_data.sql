@@ -1,8 +1,8 @@
 /*=============================================================
   04 — Load Semi-Structured Data
   180 JSON rows via PARSE_JSON() into VARIANT columns
-  NOTE: SHIPMENT_UPDATES and DELIVERY_TRACKING_EVENTS belong to
-  Fabric domain — not loaded into Snowflake
+  NOTE: SHIPMENT_UPDATES and DELIVERY_TRACKING_EVENTS excluded —
+  not loaded into Snowflake
 =============================================================*/
 
 USE DATABASE SUPPLY_CHAIN_DEMO;

@@ -4,7 +4,7 @@
   5 tables, 6 relationships, facts, dimensions,
   9 metrics, 5 filters, 3 verified queries
   Uses YAML approach via SYSTEM$CREATE_SEMANTIC_VIEW_FROM_YAML
-  NOTE: SHIPMENTS and STORE_SALES belong to Fabric domain
+  NOTE: SHIPMENTS and STORE_SALES excluded — supplementary data in Amazon S3
 =============================================================*/
 
 USE DATABASE SUPPLY_CHAIN_DEMO;
@@ -18,7 +18,7 @@ name: SUPPLY_CHAIN_ANALYTICS
 description: >
   Supply chain analytics semantic view for Cortex Analyst.
   Covers suppliers, products, warehouses, inventory, and purchase orders.
-  Shipments and sales data is in Microsoft Fabric.
+  Freight costs and customer returns data is in Amazon S3.
 
 tables:
   # ── 1. SUPPLIERS ──
@@ -228,10 +228,6 @@ tables:
       - name: LAST_RESTOCK_DATE
         description: Date of the last restock
         expr: LAST_RESTOCK_DATE
-        data_type: DATE
-      - name: SNAPSHOT_DATE
-        description: Date of the inventory snapshot
-        expr: SNAPSHOT_DATE
         data_type: DATE
     metrics:
       - name: TOTAL_STOCK_ON_HAND

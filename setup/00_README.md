@@ -2,12 +2,11 @@
 
 # Multi-Agent Orchestrator
 
-### Snowflake Cortex MCP + Microsoft AI Foundry + Fabric Data Agents
+### Snowflake Cortex MCP + Amazon S3 + Amazon Quick Suite
 
 [![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white)](https://www.snowflake.com)
-[![Microsoft Azure](https://img.shields.io/badge/Azure_AI_Foundry-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://ai.azure.com)
-[![Microsoft Fabric](https://img.shields.io/badge/Microsoft_Fabric-742774?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://fabric.microsoft.com)
-[![OpenAI](https://img.shields.io/badge/GPT--5.2-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com)
+[![Amazon S3](https://img.shields.io/badge/Amazon_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white)](https://aws.amazon.com/s3/)
+[![Amazon Quick Suite](https://img.shields.io/badge/Amazon_Quick_Suite-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](https://aws.amazon.com/quick/)
 
 [![MCP Protocol](https://img.shields.io/badge/MCP-Model_Context_Protocol-00ADD8?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01ek0yIDE3bDEwIDUgMTAtNS0xMC01LTEwIDV6TTIgMTJsMTAgNSAxMC01LTEwLTUtMTAgNXoiLz48L3N2Zz4=)](https://modelcontextprotocol.io)
 [![Cortex Agent](https://img.shields.io/badge/Cortex-Agent_|_Analyst_|_Search-29B5E8?style=flat-square)](https://docs.snowflake.com/en/user-guide/snowflake-cortex)
@@ -17,7 +16,7 @@
 ---
 
 **A production-ready multi-agent architecture that routes natural language queries across
-Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
+Snowflake and Amazon S3 through a unified Amazon Quick Suite chat agent.**
 
 [Get Started](#-quick-start) | [Architecture](#-architecture) | [Setup Guide](#-phase-1-snowflake-setup-scripts-0109) | [Testing](#-phase-4-testing--validation) | [Troubleshooting](#-troubleshooting)
 
@@ -29,11 +28,11 @@ Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
 
 | | Feature | Description |
 |---|---|---|
-| <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="20"> | **Cortex Agent** | Text-to-SQL via Cortex Analyst + semantic search via 3 Cortex Search services |
-| <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="20"> | **MCP Server** | Exposes the Cortex Agent over the Model Context Protocol (SSE) for external consumption |
-| <img src="https://img.shields.io/badge/-0078D4?style=flat-square&logo=microsoft&logoColor=white" height="20"> | **AI Foundry Orchestrator** | GPT-5.2 powered agent that routes queries to the right data source |
-| <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="20"> | **Fabric Data Agent** | NL2SQL over Lakehouse Delta tables for supplementary datasets |
-| | **Cross-Platform Queries** | Single question can pull data from both Snowflake and Fabric simultaneously |
+| <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="20"> | **Cortex Agent** | Text-to-SQL via Cortex Analyst + semantic search via 2 Cortex Search services |
+| <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="20"> | **MCP Server** | Exposes the Cortex Agent over the Model Context Protocol (SSE) with OAuth 2.0 |
+| <img src="https://img.shields.io/badge/-FF9900?style=flat-square&logo=amazonaws&logoColor=white" height="20"> | **S3 Knowledge Base** | CSV-based knowledge base with freight costs and customer returns data |
+| <img src="https://img.shields.io/badge/-FF9900?style=flat-square&logo=amazonaws&logoColor=white" height="20"> | **Quick Suite Chat Agent** | Orchestrator agent that routes queries to the right data source |
+| | **Cross-Platform Queries** | Single question can pull data from both Snowflake and S3 simultaneously |
 
 ---
 
@@ -41,49 +40,48 @@ Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
 
 ```
                     ┌─────────────────────────┐
-                    │   User (Teams / Web /    │
-                    │   Copilot / API)         │
+                    │   User (Quick Suite      │
+                    │   Chat / Dashboard)      │
                     └────────┬────────────────┘
                              │
                     ┌────────▼────────────────┐
-                    │  Microsoft AI Foundry    │
-                    │  Orchestrator Agent      │
-                    │  (GPT-5.2 / GPT-5.1)    │
+                    │  Amazon Quick Suite      │
+                    │  Chat Agent              │
+                    │  (Orchestrator)          │
                     └────┬──────────┬─────────┘
                          │          │
             ┌────────────▼──┐  ┌───▼─────────────┐
-            │  Snowflake    │  │  Fabric Data     │
-            │  MCP Server   │  │  Agent           │
-            │  (SSE)        │  │  (Lakehouse)     │
+            │  Snowflake    │  │  Amazon S3       │
+            │  MCP Server   │  │  Knowledge Base  │
+            │  (SSE+OAuth)  │  │                  │
             └───────┬───────┘  └───┬──────────────┘
                     │              │
         ┌───────────▼──┐    ┌─────▼────────────┐
-        │ Cortex Agent │    │ Lakehouse Tables  │
+        │ Cortex Agent │    │ S3 CSV Files      │
         │ - Analyst    │    │ - freight_costs   │
-        │ - Search x3  │    │ - customer_returns│
+        │ - Search x2  │    │ - customer_returns│
         └──────────────┘    └──────────────────┘
 ```
 
 | Layer | Platform | Purpose |
 |---|---|---|
-| **AI Foundry Orchestrator** | <img src="https://img.shields.io/badge/-0078D4?style=flat-square&logo=microsoft&logoColor=white" height="14"> Microsoft Azure | Routes user questions to the right data source |
-| **Snowflake MCP Server** | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="14"> Snowflake | Exposes Cortex Agent as an MCP tool over SSE |
-| **Cortex Agent** | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="14"> Snowflake | Orchestrates Cortex Analyst (SQL) + 3 Cortex Search services |
-| **Fabric Data Agent** | <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="14"> Microsoft Fabric | NL2SQL over Lakehouse tables |
+| **Quick Suite Chat Agent** | <img src="https://img.shields.io/badge/-FF9900?style=flat-square&logo=amazonaws&logoColor=white" height="14"> Amazon Quick Suite | Routes user questions to the right data source |
+| **Snowflake MCP Server** | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="14"> Snowflake | Exposes Cortex Agent as an MCP tool over SSE with OAuth 2.0 |
+| **Cortex Agent** | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="14"> Snowflake | Orchestrates Cortex Analyst (SQL) + 2 Cortex Search services |
+| **S3 Knowledge Base** | <img src="https://img.shields.io/badge/-569A31?style=flat-square&logo=amazons3&logoColor=white" height="14"> Amazon S3 | CSV-based knowledge base for freight costs and customer returns |
 
 ---
 
 ## Quick Start
 
-> **25 steps across 5 phases — from zero to a working multi-agent orchestrator.**
+> **16 steps across 4 phases — from zero to a working multi-agent orchestrator.**
 
 | Phase | Platform | Steps | What You Build |
 |:---:|---|---|---|
-| **1** | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="16"> Snowflake | Steps 1–9 | Database, tables, data, Cortex Search, Semantic View, Agent, MCP Server |
-| **2** | <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="16"> Fabric | Steps 10–15 | Workspace, Lakehouse, Delta tables, Fabric Data Agent |
-| **3** | <img src="https://img.shields.io/badge/-0078D4?style=flat-square&logo=microsoft&logoColor=white" height="16"> AI Foundry | Steps 16–22 | GPT-5.2 deployment, orchestrator agent, MCP + Fabric tool wiring |
-| **4** | All | Step 23 | End-to-end testing across all platforms |
-| **5** | <img src="https://img.shields.io/badge/-0078D4?style=flat-square&logo=microsoft&logoColor=white" height="16"> Azure | Steps 24–25 | Teams/Copilot deployment, API access |
+| **1** | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="16"> Snowflake | Steps 1–9 | Database, tables, data, Cortex Search, Semantic View, Agent, MCP Server + OAuth |
+| **2** | <img src="https://img.shields.io/badge/-569A31?style=flat-square&logo=amazons3&logoColor=white" height="16"> S3 + Quick Suite | Steps 10–12 | S3 bucket, CSV upload, Quick Suite Knowledge Base |
+| **3** | <img src="https://img.shields.io/badge/-FF9900?style=flat-square&logo=amazonaws&logoColor=white" height="16"> Quick Suite | Steps 13–15 | Snowflake MCP connection, Quick Suite Chat Agent creation |
+| **4** | All | Step 16 | End-to-end testing across all platforms |
 
 ---
 
@@ -92,10 +90,8 @@ Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
 | Requirement | Details |
 |---|---|
 | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="14"> **Snowflake account** | With ACCOUNTADMIN role (or equivalent) and Cortex features enabled |
-| <img src="https://img.shields.io/badge/-0078D4?style=flat-square&logo=microsoft&logoColor=white" height="14"> **Azure subscription** | With access to Microsoft Foundry (formerly Azure AI Foundry) |
-| <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="14"> **Microsoft Fabric** | F2 or higher capacity (or Power BI Premium P1+) with Fabric enabled |
-| **Azure CLI** | Installed and authenticated (`az login`) — for SDK-based agent creation |
-| <img src="https://cdn.simpleicons.org/python/3776AB" width="14"> **Python 3.10+** | For SDK-based agent creation (optional) |
+| <img src="https://img.shields.io/badge/-FF9900?style=flat-square&logo=amazonaws&logoColor=white" height="14"> **AWS account** | With access to Amazon S3 and Amazon Quick Suite |
+| <img src="https://img.shields.io/badge/-FF9900?style=flat-square&logo=amazonaws&logoColor=white" height="14"> **Amazon Quick Suite** | Professional ($20/user/month) or Enterprise ($40/user/month) subscription |
 
 ---
 
@@ -103,10 +99,10 @@ Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
 
 ```
 .
-├── README.md                                   # This guide
-├── fabric_csv/                                 # Fabric Lakehouse data (CSV files)
-│   ├── freight_costs.csv                       # Shipping cost records
-│   └── customer_returns.csv                    # Customer returns with complaint text
+├── README.md                                   # Project overview
+├── S3_csvs/                                    # CSV files for S3 Knowledge Base
+│   ├── freight_costs.csv                       # Shipping cost records (60 rows)
+│   └── customer_returns.csv                    # Customer returns with complaint text (40 rows)
 └── setup/
     ├── 00_README.md                            # Setup guide (this file)
     ├── 01_database_and_warehouse.sql           # Phase 1, Step 1
@@ -117,8 +113,8 @@ Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
     ├── 06_cortex_search_services.sql           # Phase 1, Step 6
     ├── 07_semantic_view.sql                    # Phase 1, Step 7
     ├── 08_cortex_agent.sql                     # Phase 1, Step 8
-    ├── 09_mcp_server.sql                       # Phase 1, Step 9
-    └── 10_foundry_instructions.md              # Phase 3, Step 19 (orchestrator instructions)
+    ├── 09_mcp_server.sql                       # Phase 1, Step 9 (MCP Server + OAuth)
+    └── 10_quicksuite_instructions.md           # Phase 3, Step 15 (chat agent instructions)
 ```
 
 ---
@@ -162,42 +158,37 @@ SHOW WAREHOUSES LIKE 'SUPPLY_CHAIN_WH';
 
 > **Script:** `setup/02_create_tables.sql`
 
-Creates 13 tables across three categories and a stage for semantic models:
+Creates 8 tables across three categories and a stage for semantic models:
 
 <details>
-<summary><b>Structured Tables (7)</b> — click to expand</summary>
+<summary><b>Structured Tables (5)</b> — click to expand</summary>
 
 | Table | Key Columns | Notes |
 |---|---|---|
-| `SUPPLIERS` | SUPPLIER_ID (PK), SUPPLIER_NAME, COUNTRY, RELIABILITY_SCORE | 20 global suppliers |
-| `PRODUCTS` | PRODUCT_ID (PK), PRODUCT_NAME, CATEGORY, SUPPLIER_ID (FK) | 50 products across 9 categories |
-| `WAREHOUSES` | WAREHOUSE_ID (PK), WAREHOUSE_NAME, CITY, STATE, CAPACITY_SQFT | 8 US warehouses |
+| `SUPPLIERS` | SUPPLIER_ID (PK), SUPPLIER_NAME, COUNTRY, RELIABILITY_SCORE, CONTACT_EMAIL | 20 global suppliers |
+| `PRODUCTS` | PRODUCT_ID (PK), PRODUCT_NAME, CATEGORY, SUPPLIER_ID (FK), SHELF_LIFE_DAYS | 50 products across 9 categories |
+| `WAREHOUSES` | WAREHOUSE_ID (PK), WAREHOUSE_NAME, CITY, STATE, CAPACITY_SQFT, MANAGER_NAME | 8 US warehouses |
 | `INVENTORY` | INVENTORY_ID (auto), PRODUCT_ID, WAREHOUSE_ID, QUANTITY_ON_HAND, REORDER_POINT | 162 stock records |
-| `PURCHASE_ORDERS` | PO_ID (PK), SUPPLIER_ID, PRODUCT_ID, ORDER_QTY, DELAY_DAYS | 200 orders |
-| `SHIPMENTS` | SHIPMENT_ID (PK), PO_ID, CARRIER, CURRENT_STATUS, ACTUAL_DELIVERY_DATE | 160 shipments |
-| `STORE_SALES` | SALE_ID (PK), PRODUCT_ID, STORE_ID, CHANNEL, QUANTITY_SOLD, TOTAL_REVENUE | 500 sales records |
+| `PURCHASE_ORDERS` | PO_ID (PK), SUPPLIER_ID, PRODUCT_ID, ORDER_QTY, DELAY_DAYS, WAREHOUSE_ID | 200 orders |
 
 </details>
 
 <details>
-<summary><b>Semi-Structured Tables (3)</b> — VARIANT columns with JSON</summary>
+<summary><b>Semi-Structured Table (1)</b> — VARIANT column with JSON</summary>
 
 | Table | Key Columns | Notes |
 |---|---|---|
-| `SHIPMENT_UPDATES` | UPDATE_ID (auto), SHIPMENT_ID, UPDATE_PAYLOAD (VARIANT) | Status change events |
-| `IOT_SENSOR_LOGS` | LOG_ID (auto), WAREHOUSE_ID, SENSOR_PAYLOAD (VARIANT) | Temperature, humidity readings |
-| `DELIVERY_TRACKING_EVENTS` | EVENT_ID (auto), SHIPMENT_ID, EVENT_PAYLOAD (VARIANT) | Delivery milestones |
+| `IOT_SENSOR_LOGS` | LOG_ID (auto), WAREHOUSE_ID, SENSOR_PAYLOAD (VARIANT) | 180 temperature/humidity readings |
 
 </details>
 
 <details>
-<summary><b>Unstructured Tables (3)</b> — Free text</summary>
+<summary><b>Unstructured Tables (2)</b> — Free text</summary>
 
 | Table | Key Columns | Notes |
 |---|---|---|
-| `SUPPLIER_EMAILS` | EMAIL_ID (PK), SUPPLIER_ID, SUBJECT, EMAIL_BODY | 30 supplier communications |
-| `LOGISTICS_INCIDENT_REPORTS` | REPORT_ID (PK), INCIDENT_TYPE, REPORT_TEXT | 18 incident narratives |
-| `WAREHOUSE_INSPECTION_NOTES` | INSPECTION_ID (PK), WAREHOUSE_ID, INSPECTION_NOTES, OVERALL_RATING | 15 inspection findings |
+| `SUPPLIER_EMAILS` | EMAIL_ID (PK), SUPPLIER_ID, SUBJECT, EMAIL_BODY | 200 supplier communications |
+| `WAREHOUSE_INSPECTION_NOTES` | INSPECTION_ID (PK), WAREHOUSE_ID, INSPECTION_NOTES, OVERALL_RATING | 170 inspection findings |
 
 </details>
 
@@ -213,7 +204,7 @@ CREATE OR REPLACE STAGE SEMANTIC_MODELS
 
 > **Script:** `setup/03_load_structured_data.sql`
 
-Loads ~1,100 rows across the 7 structured tables:
+Loads ~640 rows across the 5 structured tables:
 
 | Table | Row Count |
 |---|---|
@@ -222,8 +213,6 @@ Loads ~1,100 rows across the 7 structured tables:
 | WAREHOUSES | 8 |
 | INVENTORY | 162 |
 | PURCHASE_ORDERS | 200 |
-| SHIPMENTS | 160 |
-| STORE_SALES | 500 |
 
 ---
 
@@ -233,17 +222,15 @@ Loads ~1,100 rows across the 7 structured tables:
 
 Loads JSON data using `PARSE_JSON()` into VARIANT columns:
 
-| Table | Approx. Rows |
+| Table | Row Count |
 |---|---|
-| SHIPMENT_UPDATES | ~55 |
-| IOT_SENSOR_LOGS | ~55 |
-| DELIVERY_TRACKING_EVENTS | ~50 |
+| IOT_SENSOR_LOGS | 180 |
 
 ```sql
 -- Example insert pattern:
-INSERT INTO SHIPMENT_UPDATES (SHIPMENT_ID, UPDATE_TIMESTAMP, UPDATE_PAYLOAD)
-VALUES ('SHP-001', '2025-01-03 08:00:00',
-  PARSE_JSON('{"status":"In Transit","location":"Los Angeles, CA","carrier":"UPS",...}'));
+INSERT INTO IOT_SENSOR_LOGS (WAREHOUSE_ID, SENSOR_TIMESTAMP, SENSOR_PAYLOAD)
+SELECT 'WH-001', '2025-01-15 06:00:00',
+  PARSE_JSON('{"sensor_id":"TEMP-001","temperature_f":38.2,"humidity_pct":45,...}');
 ```
 
 ---
@@ -254,9 +241,8 @@ VALUES ('SHP-001', '2025-01-03 08:00:00',
 
 | Table | Row Count | Content |
 |---|---|---|
-| SUPPLIER_EMAILS | 30 | Communications about pricing, delays, quality issues |
-| LOGISTICS_INCIDENT_REPORTS | 18 | Detailed narratives of logistics incidents |
-| WAREHOUSE_INSPECTION_NOTES | 15 | Facility inspection findings and ratings |
+| SUPPLIER_EMAILS | 200 | Communications about pricing, delays, quality issues |
+| WAREHOUSE_INSPECTION_NOTES | 170 | Facility inspection findings and ratings |
 
 ---
 
@@ -264,12 +250,11 @@ VALUES ('SHP-001', '2025-01-03 08:00:00',
 
 > **Script:** `setup/06_cortex_search_services.sql`
 
-Creates 3 Cortex Search services for semantic search over unstructured text:
+Creates 2 Cortex Search services for semantic search over unstructured text:
 
 | Service Name | Source Table | Search Column | Attributes |
 |---|---|---|---|
 | `SUPPLIER_COMMS_SEARCH` | SUPPLIER_EMAILS | EMAIL_BODY | SUPPLIER_ID, SUBJECT, EMAIL_DATE |
-| `INCIDENT_REPORTS_SEARCH` | LOGISTICS_INCIDENT_REPORTS | REPORT_TEXT | INCIDENT_TYPE, SEVERITY, REPORT_DATE |
 | `WAREHOUSE_INSPECTIONS_SEARCH` | WAREHOUSE_INSPECTION_NOTES | INSPECTION_NOTES | WAREHOUSE_ID, INSPECTOR_NAME, OVERALL_RATING |
 
 All services use warehouse `SUPPLY_CHAIN_WH` with `TARGET_LAG = '1 hour'`.
@@ -292,12 +277,12 @@ Creates the semantic view `SUPPLY_CHAIN_ANALYTICS` using the Cortex Analyst (CA)
 
 | Component | Count | Details |
 |---|---|---|
-| **Tables** | 7 | All structured tables |
-| **Relationships** | 8 | Foreign key joins between tables |
+| **Tables** | 5 | SUPPLIERS, PRODUCTS, WAREHOUSES, INVENTORY, PURCHASE_ORDERS |
+| **Relationships** | 6 | Foreign key joins between tables |
 | **Facts** | 20 | Numeric columns (quantities, costs, scores, etc.) |
 | **Dimensions** | 38 | Categorical columns (names, statuses, dates, etc.) |
-| **Metrics** | 16 | Pre-defined aggregations (total revenue, avg delay, etc.) |
-| **Verified queries** | 5 | Known-good question-to-SQL mappings for accuracy |
+| **Metrics** | 9 | Pre-defined aggregations (avg reliability, total PO value, avg delay, etc.) |
+| **Verified queries** | 3 | Known-good question-to-SQL mappings for accuracy |
 
 <details>
 <summary>Example verified query</summary>
@@ -321,11 +306,9 @@ Creates `SUPPLY_CHAIN_AGENT` with 3 tools:
 
 | Tool Name | Type | Purpose | Data Source |
 |---|---|---|---|
-| `Analyst` | `CORTEX_ANALYST` | Natural language to SQL | Semantic view (7 structured tables) |
+| `Analyst` | `CORTEX_ANALYST` | Natural language to SQL | Semantic view (5 structured tables) |
 | `SupplierEmailSearch` | `CORTEX_SEARCH` | Search supplier emails | SUPPLIER_COMMS_SEARCH |
 | `InspectionSearch` | `CORTEX_SEARCH` | Search inspection notes | WAREHOUSE_INSPECTIONS_SEARCH |
-
-> **Note:** Incident reports and logistics data are managed in Microsoft Fabric and are not included in the Snowflake agent.
 
 Configuration: **Model:** auto | **Budget:** 16,000 tokens per response
 
@@ -336,12 +319,13 @@ SHOW AGENTS IN SUPPLY_CHAIN_DEMO.PUBLIC;
 
 ---
 
-### Step 9 — Create MCP Server
+### Step 9 — Create MCP Server + OAuth Integration
 
 > **Script:** `setup/09_mcp_server.sql`
 
-Creates `SUPPLY_CHAIN_MCP_SERVER` that exposes the Cortex Agent via the Model Context Protocol:
+This script creates the MCP Server and sets up OAuth 2.0 authentication for Amazon Quick Suite:
 
+**1. MCP Server:**
 ```sql
 CREATE OR REPLACE MCP SERVER SUPPLY_CHAIN_MCP_SERVER
   AGENT = SUPPLY_CHAIN_AGENT
@@ -349,6 +333,37 @@ CREATE OR REPLACE MCP SERVER SUPPLY_CHAIN_MCP_SERVER
     TYPE = CORTEX_AGENT_RUN
   );
 ```
+
+**2. Account-level OAuth setting:**
+```sql
+ALTER ACCOUNT SET OAUTH_ADD_PRIVILEGED_ROLES_TO_BLOCKED_LIST = FALSE;
+```
+
+**3. OAuth Security Integration:**
+```sql
+CREATE OR REPLACE SECURITY INTEGRATION AMAZON_BEDROCK_MCP_OAUTH
+  TYPE = OAUTH
+  OAUTH_CLIENT = CUSTOM
+  OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
+  OAUTH_REDIRECT_URI = 'https://us-west-2.quicksight.aws.amazon.com/sn/oauthcallback'
+  OAUTH_ISSUE_REFRESH_TOKENS = TRUE
+  OAUTH_REFRESH_TOKEN_VALIDITY = 86400
+  OAUTH_USE_SECONDARY_ROLES = 'IMPLICIT'
+  BLOCKED_ROLES_LIST = ()
+  ENABLED = TRUE;
+```
+
+> [!NOTE]
+> The redirect URI above uses the current Quick Suite OAuth callback endpoint. Update the region (`us-west-2`) to match your Quick Suite region if needed.
+
+**4. Retrieve OAuth credentials** (needed for Quick Suite connection in Phase 3):
+```sql
+DESCRIBE SECURITY INTEGRATION AMAZON_BEDROCK_MCP_OAUTH;
+SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('AMAZON_BEDROCK_MCP_OAUTH');
+```
+
+> [!WARNING]
+> Save the `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` securely. You will need them in Phase 3 (Step 13).
 
 **SSE Endpoint:**
 ```
@@ -376,10 +391,8 @@ UNION ALL SELECT 'PRODUCTS', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.PRODUCTS
 UNION ALL SELECT 'WAREHOUSES', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.WAREHOUSES
 UNION ALL SELECT 'INVENTORY', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.INVENTORY
 UNION ALL SELECT 'PURCHASE_ORDERS', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.PURCHASE_ORDERS
-UNION ALL SELECT 'SHIPMENTS', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.SHIPMENTS
-UNION ALL SELECT 'STORE_SALES', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.STORE_SALES
+UNION ALL SELECT 'IOT_SENSOR_LOGS', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.IOT_SENSOR_LOGS
 UNION ALL SELECT 'SUPPLIER_EMAILS', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.SUPPLIER_EMAILS
-UNION ALL SELECT 'INCIDENT_REPORTS', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.LOGISTICS_INCIDENT_REPORTS
 UNION ALL SELECT 'INSPECTION_NOTES', COUNT(*) FROM SUPPLY_CHAIN_DEMO.PUBLIC.WAREHOUSE_INSPECTION_NOTES;
 
 -- Check Cortex Search services
@@ -390,6 +403,9 @@ SHOW AGENTS IN SUPPLY_CHAIN_DEMO.PUBLIC;
 
 -- Check MCP server
 SHOW MCP SERVERS IN SUPPLY_CHAIN_DEMO.PUBLIC;
+
+-- Check OAuth integration
+DESCRIBE SECURITY INTEGRATION AMAZON_BEDROCK_MCP_OAUTH;
 ```
 
 <details>
@@ -402,11 +418,9 @@ SHOW MCP SERVERS IN SUPPLY_CHAIN_DEMO.PUBLIC;
 | WAREHOUSES | 8 |
 | INVENTORY | 162 |
 | PURCHASE_ORDERS | 200 |
-| SHIPMENTS | 160 |
-| STORE_SALES | 500 |
-| SUPPLIER_EMAILS | 30 |
-| LOGISTICS_INCIDENT_REPORTS | 18 |
-| WAREHOUSE_INSPECTION_NOTES | 15 |
+| IOT_SENSOR_LOGS | 180 |
+| SUPPLIER_EMAILS | 200 |
+| WAREHOUSE_INSPECTION_NOTES | 170 |
 
 </details>
 
@@ -414,442 +428,185 @@ SHOW MCP SERVERS IN SUPPLY_CHAIN_DEMO.PUBLIC;
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="28"> Phase 2: Microsoft Fabric Setup
+## <img src="https://img.shields.io/badge/-569A31?style=flat-square&logo=amazons3&logoColor=white" height="28"> Phase 2: Amazon S3 — Upload CSV Data
 
-*Create a Fabric workspace with a Lakehouse containing supplementary datasets.*
+*Upload the supplementary CSV files to an S3 bucket for the Quick Suite Knowledge Base.*
 
 </div>
 
 ---
 
-### Step 10 — Create a Fabric Workspace
+### Step 10 — Create an S3 Bucket and Upload CSV Files
 
-1. Go to [https://app.fabric.microsoft.com](https://app.fabric.microsoft.com) and sign in
-2. In the left navigation, select **Workspaces** > **New workspace**
-3. Name it: `SupplyChainDemo`
-4. Under **License mode**, select a capacity that supports Fabric (Trial, Premium, or Fabric F2+)
-5. Click **Apply**
+Two CSV files are included in the `S3_csvs/` directory of this repository:
 
----
-
-### Step 11 — Create a Lakehouse
-
-1. Inside the `SupplyChainDemo` workspace, click **+ New item**
-2. Search for **Lakehouse** and select it
-3. Name it: `SupplyChainLakehouse`
-4. Click **Create**
-5. Wait for the Lakehouse to provision (~30 seconds)
-
----
-
-### Step 12 — Upload CSV Files to the Lakehouse
-
-Two CSV files are included in the `fabric_csv/` directory:
-
-| File | Description | Rows | Key Columns |
-|---|---|---|---|
-| `freight_costs.csv` | Shipping cost records with carrier, route, and on-time data | 60 | shipment_id, product_id, carrier_name, shipping_cost_usd, on_time |
-| `customer_returns.csv` | Customer returns with free-text complaint narratives | 40 | return_id, product_id, reason_category, customer_complaint, refund_amount |
+| File | Description | Rows | Size | Key Columns |
+|---|---|---|---|---|
+| `freight_costs.csv` | Shipping cost records with carrier, route, and on-time data | 60 | 5.2 KB | shipment_id, product_id, carrier_name, shipping_cost_usd, on_time |
+| `customer_returns.csv` | Customer returns with free-text complaint narratives | 40 | 12.8 KB | return_id, product_id, reason_category, customer_complaint, refund_amount |
 
 > [!NOTE]
 > `customer_returns.csv` contains an unstructured `customer_complaint` column with 2–4 sentence narratives describing each return reason. This complements the unstructured text on the Snowflake side (supplier emails, inspection notes).
 
 **Upload steps:**
 
-1. In the Lakehouse explorer, click the **Files** folder
-2. Click the **...** (ellipsis) menu next to **Files** > **New subfolder** > name it `supply_chain_data`
-3. Click the **...** menu next to `supply_chain_data` > **Upload** > **Upload files**
-4. Select both CSV files from the `fabric_csv/` directory and upload them
+1. Sign in to the [AWS Management Console](https://console.aws.amazon.com/s3/)
+2. Go to **Amazon S3** > **Buckets** > **Create bucket**
+3. Name the bucket (e.g., `supply-chain-demo-data`) and select your preferred region
+4. Keep default settings (block public access enabled) and click **Create bucket**
+5. Open the new bucket and click **Upload**
+6. Click **Add files**, select both CSV files from the `S3_csvs/` directory, and click **Upload**
 
----
+**Alternatively, use the AWS CLI:**
+```bash
+# Create the bucket (choose your region)
+aws s3 mb s3://supply-chain-demo-data --region us-west-2
 
-### Step 13 — Load CSV Files into Delta Tables
-
-For each CSV file:
-
-1. In the Lakehouse explorer, navigate to **Files** > `supply_chain_data`
-2. Click the **...** menu next to each CSV file
-3. Select **Load to Tables** > **New table**
-4. Use the filename (without `.csv`) as the table name
-5. Click **Load**
-
-Repeat for both files: `freight_costs`, `customer_returns`
-
----
-
-### Step 14 — Verify the Lakehouse Tables
-
-1. In the Lakehouse explorer, expand **Tables** > **dbo** and confirm both tables appear
-2. Click each table to preview data
-3. Switch to **SQL analytics endpoint** (top-right dropdown) and run:
-
-```sql
--- Verify freight costs data
-SELECT carrier_name, COUNT(*) AS shipment_count,
-       ROUND(AVG(shipping_cost_usd), 2) AS avg_cost,
-       SUM(CASE WHEN on_time = 'Yes' THEN 1 ELSE 0 END) AS on_time_count
-FROM freight_costs
-GROUP BY carrier_name
-ORDER BY shipment_count DESC;
-
--- Verify customer returns data
-SELECT reason_category, COUNT(*) AS return_count,
-       ROUND(SUM(refund_amount), 2) AS total_refunds
-FROM customer_returns
-GROUP BY reason_category
-ORDER BY return_count DESC;
-
--- Verify unstructured text is present
-SELECT return_id, LEFT(customer_complaint, 100) AS complaint_preview
-FROM customer_returns
-LIMIT 5;
+# Upload CSV files
+aws s3 cp S3_csvs/freight_costs.csv s3://supply-chain-demo-data/
+aws s3 cp S3_csvs/customer_returns.csv s3://supply-chain-demo-data/
 ```
 
 ---
 
-### Step 15 — Create a Fabric Data Agent
+### Step 11 — Verify S3 Data
 
-1. In the `SupplyChainDemo` workspace, click **+ New item**
-2. Search for **Data Agent** and select **Fabric data agent** (Preview)
-3. Name it: `sc_fabric_agent`
-4. Click **Create**
+Confirm both files are uploaded:
 
-#### Add the Lakehouse as a Data Source
-
-1. In the OneLake catalog that appears, find and select `SupplyChainLakehouse`
-2. Click **Add**
-3. In the Explorer pane, expand the lakehouse and select both tables:
-   - `freight_costs`
-   - `customer_returns`
-
-#### Add Data Agent Instructions
-
-Click the **Data agent instructions** button (top right) and paste:
-
-<details>
-<summary><b>Click to expand instructions</b></summary>
-
-```
-You are a Supply Chain Data Agent for freight costs and customer returns data.
-
-Data Source: SupplyChainLakehouse with two tables:
-
-1. freight_costs — Shipping cost records: shipment_id, product_id, carrier_name, origin_warehouse, destination_store, ship_date, shipping_cost_usd, weight_kg, distance_miles, on_time (Yes/No)
-2. customer_returns — Customer return records with free-text complaints: return_id, product_id, store_id, return_date, reason_category (Defective, Wrong Item, Damaged in Transit, Changed Mind, Quality Issue), customer_complaint (unstructured text narrative), refund_amount
-
-Guidelines:
-- For shipping cost questions, use the freight_costs table
-- For carrier performance or on-time delivery, use freight_costs and filter/group by carrier_name
-- For customer complaints or returns, use the customer_returns table
-- The customer_complaint column contains free-text descriptions — search it for keywords when users ask about specific issues
-- Product IDs (1001–1050) match the Snowflake PRODUCTS table for cross-platform joins
-- Always include product_id in results so data can be joined with Snowflake
+```bash
+aws s3 ls s3://supply-chain-demo-data/
 ```
 
-</details>
-
-#### Add Example Queries
-
-Click **Example queries** and add these question-SQL pairs:
-
-<details>
-<summary><b>Question 1:</b> Which carriers have the highest average shipping cost?</summary>
-
-```sql
-SELECT carrier_name,
-       COUNT(*) AS total_shipments,
-       ROUND(AVG(shipping_cost_usd), 2) AS avg_cost,
-       SUM(CASE WHEN on_time = 'Yes' THEN 1 ELSE 0 END) AS on_time_count
-FROM freight_costs
-GROUP BY carrier_name
-ORDER BY avg_cost DESC
+Expected output:
+```
+2025-xx-xx xx:xx:xx       5281 freight_costs.csv
+2025-xx-xx xx:xx:xx      13059 customer_returns.csv
 ```
 
-</details>
+---
 
-<details>
-<summary><b>Question 2:</b> What are the most common return reasons?</summary>
+### Step 12 — Create a Quick Suite Knowledge Base (S3 Data Source)
 
-```sql
-SELECT reason_category,
-       COUNT(*) AS return_count,
-       ROUND(SUM(refund_amount), 2) AS total_refunds,
-       ROUND(AVG(refund_amount), 2) AS avg_refund
-FROM customer_returns
-GROUP BY reason_category
-ORDER BY return_count DESC
-```
+1. Open [Amazon Quick Suite](https://quicksuite.aws.amazon.com/) console
+2. Navigate to **Knowledge Bases** in the left navigation
+3. Click **Create knowledge base**
+4. Configure:
+   - **Name:** `supply_chain_space_s3`
+   - **Description:** "Freight costs and customer returns data for supply chain analysis"
+   - **Data source:** Select **Amazon S3**
+   - **S3 bucket:** Select or enter `supply-chain-demo-data` (the bucket from Step 10)
+   - **Files:** Select both `freight_costs.csv` and `customer_returns.csv`
+5. Click **Create**
+6. Wait for the knowledge base to finish indexing the CSV files
 
-</details>
+> [!IMPORTANT]
+> The knowledge base name `supply_chain_space_s3` must match what is referenced in the agent instructions (`setup/10_quicksuite_instructions.md`). If you use a different name, update the instructions accordingly.
 
-<details>
-<summary><b>Question 3:</b> Which products have the most customer complaints?</summary>
-
-```sql
-SELECT product_id,
-       COUNT(*) AS complaint_count,
-       ROUND(SUM(refund_amount), 2) AS total_refunds
-FROM customer_returns
-GROUP BY product_id
-ORDER BY complaint_count DESC
-LIMIT 10
-```
-
-</details>
-
-#### Test the Data Agent
-
-Use the chat interface to test:
-- "Which carriers have the highest shipping costs?"
-- "What are the most common reasons for customer returns?"
-- "Show me customer complaints about defective products"
-- "Which products have the most returns?"
-
-#### Publish the Data Agent
-
-1. Click **Publish** in the top toolbar
-2. The agent is now available for integration with AI Foundry
+**Verify:** In the knowledge base details, confirm:
+- Status: **Active**
+- Documents indexed: **2** (freight_costs.csv, customer_returns.csv)
 
 ---
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/-0078D4?style=flat-square&logo=microsoft&logoColor=white" height="28"> Phase 3: Microsoft AI Foundry — Orchestrator Agent
+## <img src="https://img.shields.io/badge/-FF9900?style=flat-square&logo=amazonaws&logoColor=white" height="28"> Phase 3: Amazon Quick Suite — Agent Setup
 
-*Create the orchestrator agent that connects to both the Snowflake MCP Server and the Fabric Data Agent.*
+*Create the Quick Suite chat agent that connects to both the Snowflake MCP Server and the S3 Knowledge Base.*
 
 </div>
 
 ---
 
-### Step 16 — Create an AI Foundry Project
+### Step 13 — Add Snowflake MCP Server as an Actions Integration
 
-1. Go to [https://ai.azure.com](https://ai.azure.com) (Microsoft Foundry portal)
-2. Click **+ Create project** (or select an existing project)
-3. Configure:
-   - **Project name:** `SupplyChainOrchestrator`
-   - **Region:** `East US 2` (recommended — widest model availability including GPT-5.2)
-   - **Resource group:** Create new or select existing
-4. Click **Create**
-5. Wait for provisioning to complete
+This step adds the Snowflake MCP Server as an MCP Actions integration in Amazon Quick Suite using OAuth 2.0 authentication.
 
----
+You will need the OAuth credentials from Step 9:
 
-### Step 17 — Deploy the Latest OpenAI Model
+| Setting | Value |
+|---|---|
+| **Client ID** | From `DESCRIBE SECURITY INTEGRATION AMAZON_BEDROCK_MCP_OAUTH` (OAUTH_CLIENT_ID row) |
+| **Client Secret** | From `SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('AMAZON_BEDROCK_MCP_OAUTH')` |
+| **Token URL** | `https://<YOUR_ACCOUNT>.snowflakecomputing.com/oauth/token-request` |
+| **Authorization URL** | `https://<YOUR_ACCOUNT>.snowflakecomputing.com/oauth/authorize` |
+| **MCP Server URL (SSE)** | `https://<YOUR_ACCOUNT>.snowflakecomputing.com/api/v2/databases/SUPPLY_CHAIN_DEMO/schemas/PUBLIC/mcp-servers/SUPPLY_CHAIN_MCP_SERVER/sse` |
 
-1. In your Foundry project, go to **Models + endpoints** in the left navigation
-2. Click **+ Deploy model** > **Deploy base model**
-3. Search for and select **gpt-5.2** (latest as of March 2026)
-4. Configure deployment:
-   - **Deployment name:** `gpt-5-2-supply-chain` (or your preferred name)
-   - **Deployment type:** Global Standard
-   - **Tokens per minute rate limit:** Start with 30K (adjust based on usage)
-5. Click **Deploy**
-6. Note the **deployment name** — you will need it when creating the agent
+> [!NOTE]
+> Replace `<YOUR_ACCOUNT>` with your Snowflake account identifier (e.g., `SFSEAPAC-BSURESH`).
+
+**Steps:**
+
+1. Sign in to [Amazon Quick Suite](https://quicksuite.aws.amazon.com/) with an **Author Pro** or **Enterprise** role
+2. From the Home screen, select **Integrations** in the left navigation
+3. Click the **Actions** tab, then **Create new integration**
+4. Select **Model Context Protocol** as the integration type
+5. Enter:
+   - **Name:** `snowflake-mcp-supply-chain`
+   - **Description:** "Snowflake Cortex Agent for supply chain data (suppliers, inventory, purchase orders, emails, inspections)"
+   - **MCP Server URL:** Paste the SSE endpoint from the table above
+6. Click **Next**
+7. Configure OAuth authentication:
+   - **Authentication type:** OAuth (3LO or 2LO depending on your flow)
+   - Fill in Client ID, Client Secret, Token URL, and Authorization URL from the table above
+8. Click **Create**
+9. Quick Suite will connect to the MCP server and discover available tools (you should see `supply-chain-agent`)
 
 > [!TIP]
-> **Model availability (March 2026):**
->
-> | Model | Best For | Regions |
-> |---|---|---|
-> | **gpt-5.2** | Most capable, best reasoning | East US 2, Sweden Central, South Central US |
-> | **gpt-5.1** | Strong all-around | East US, East US 2, Canada East, Japan East, UK South, Sweden Central, Switzerland North |
-> | **gpt-5** | Good balance of cost/performance | Most regions |
-> | **gpt-5-mini** | Cost-effective, good for testing | Most regions |
+> If you get "The role ALL requested has been explicitly blocked", verify that Step 9 included:
+> - `ALTER ACCOUNT SET OAUTH_ADD_PRIVILEGED_ROLES_TO_BLOCKED_LIST = FALSE;`
+> - `BLOCKED_ROLES_LIST = ()` in the security integration
+> - `OAUTH_USE_SECONDARY_ROLES = 'IMPLICIT'` in the security integration
 
 ---
 
-### Step 18 — Set Up OAuth Authentication for Snowflake MCP
+### Step 14 — Create a Space for S3 Data
 
-Run in Snowflake (as ACCOUNTADMIN):
+If you haven't already created a Space for the S3 knowledge base:
 
-```sql
--- Create OAuth security integration for AI Foundry
-CREATE OR REPLACE SECURITY INTEGRATION foundry_mcp_oauth
-  TYPE = OAUTH
-  OAUTH_CLIENT = CUSTOM
-  ENABLED = TRUE
-  OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
-  OAUTH_REDIRECT_URI = 'https://ai.azure.com/oauth/callback'
-  OAUTH_ISSUE_REFRESH_TOKENS = TRUE
-  OAUTH_REFRESH_TOKEN_VALIDITY = 86400;
+1. In Amazon Quick Suite, navigate to **Spaces** in the left navigation
+2. Click **Create space**
+3. Configure:
+   - **Name:** `Supply Chain S3 Data`
+   - **Data sources:** Select the `supply_chain_space_s3` knowledge base from Step 12
+4. Click **Create**
 
--- Retrieve client credentials (save these securely)
-SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('FOUNDRY_MCP_OAUTH');
-
--- Get the OAuth client ID
-DESCRIBE SECURITY INTEGRATION foundry_mcp_oauth;
--- Look for OAUTH_CLIENT_ID in the output
-```
-
-> [!WARNING]
-> Save the `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` securely. You will need them in Step 20.
+This gives the chat agent access to the S3 CSV data as a queryable space.
 
 ---
 
-### Step 19 — Create the Orchestrator Agent
+### Step 15 — Create the Quick Suite Chat Agent
 
-#### Option A: Via the Foundry Portal (No Code)
-
-1. In your Foundry project, go to **Agents** in the left navigation
-2. Click **+ New agent**
+1. In Amazon Quick Suite, navigate to **Chat Agents** (or use the default **My Assistant** agent)
+2. Click **Create agent** (or edit an existing agent)
 3. Configure:
    - **Name:** `SupplyChainOrchestrator`
-   - **Model:** Select your deployed model (e.g., `gpt-5-2-supply-chain`)
-   - **Instructions:** Paste the full content from `setup/10_foundry_instructions.md`
-4. Under **Tools**, you will add the Snowflake MCP Server (Step 20) and Fabric Data Agent (Step 21)
+   - **Description:** "Multi-agent orchestrator for supply chain data across Snowflake and S3"
 
-#### Option B: Via Python SDK
+#### Add Tools
 
-Install dependencies:
-```bash
-pip install azure-ai-projects azure-identity python-dotenv
-```
+Add both data source tools:
 
-Create a `.env` file in your project root:
-```
-PROJECT_ENDPOINT=https://<your-foundry-resource>.services.ai.azure.com/api/projects/<your-project>
-MODEL_DEPLOYMENT_NAME=gpt-5-2-supply-chain
-```
-
-<details>
-<summary><b>create_agent.py</b> — click to expand</summary>
-
-```python
-import os
-from dotenv import load_dotenv
-from azure.identity import DefaultAzureCredential
-from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import PromptAgentDefinition, MCPTool
-
-load_dotenv()
-
-project_client = AIProjectClient(
-    endpoint=os.environ["PROJECT_ENDPOINT"],
-    credential=DefaultAzureCredential(),
-)
-
-# Read the orchestrator instructions
-with open("setup/10_foundry_instructions.md", "r") as f:
-    instructions = f.read()
-
-# Define the Snowflake MCP tool
-snowflake_mcp_tool = MCPTool(
-    server_label="supply-chain-snowflake",
-    server_url="https://SFSEAPAC-BSURESH.snowflakecomputing.com/api/v2/databases/SUPPLY_CHAIN_DEMO/schemas/PUBLIC/mcp-servers/SUPPLY_CHAIN_MCP_SERVER",
-    require_approval="never",
-)
-
-# Create the agent
-agent = project_client.agents.create_version(
-    agent_name="SupplyChainOrchestrator",
-    definition=PromptAgentDefinition(
-        model=os.environ["MODEL_DEPLOYMENT_NAME"],
-        instructions=instructions,
-        tools=[snowflake_mcp_tool],
-    ),
-)
-
-print(f"Agent created: id={agent.id}, name={agent.name}, version={agent.version}")
-```
-
-</details>
-
-Run:
-```bash
-az login
-python create_agent.py
-```
-
----
-
-### Step 20 — Add Snowflake MCP Server as a Tool
-
-#### Create a Connection in AI Foundry
-
-1. In your Foundry project, go to **Management** > **Connected resources** (or **Settings** > **Connections**)
-2. Click **+ New connection**
-3. Select **Custom** connection type
-4. Configure:
-   - **Name:** `snowflake-mcp-connection`
-   - **Access:** Project-level
-   - **Authentication type:** OAuth 2.0
-   - **Client ID:** (from Step 18)
-   - **Client Secret:** (from Step 18)
-   - **Token endpoint:** `https://SFSEAPAC-BSURESH.snowflakecomputing.com/oauth/token-request`
-   - **Authorization endpoint:** `https://SFSEAPAC-BSURESH.snowflakecomputing.com/oauth/authorize`
-5. Click **Save**
-
-#### Add the MCP Server Tool to the Agent
-
-1. Go to your agent **SupplyChainOrchestrator**
-2. Click **Tools** in the agent configuration
-3. Click **+ Add tool** > **MCP Server**
-4. Configure:
-   - **Server label:** `supply-chain-snowflake`
-   - **Server URL:** `https://SFSEAPAC-BSURESH.snowflakecomputing.com/api/v2/databases/SUPPLY_CHAIN_DEMO/schemas/PUBLIC/mcp-servers/SUPPLY_CHAIN_MCP_SERVER`
-   - **Connection:** Select `snowflake-mcp-connection`
-   - **Require approval:** `never` (for demo; use `always` in production)
-5. Click **Save**
-
-<details>
-<summary><b>MCP Server Endpoint Reference</b></summary>
-
-```
-Endpoint URL:
-https://SFSEAPAC-BSURESH.snowflakecomputing.com/api/v2/databases/SUPPLY_CHAIN_DEMO/schemas/PUBLIC/mcp-servers/SUPPLY_CHAIN_MCP_SERVER
-
-SSE Endpoint (for streaming):
-https://SFSEAPAC-BSURESH.snowflakecomputing.com/api/v2/databases/SUPPLY_CHAIN_DEMO/schemas/PUBLIC/mcp-servers/SUPPLY_CHAIN_MCP_SERVER/sse
-
-Tool exposed:
-  - supply-chain-agent (Cortex Agent with Analyst + 3 Search services)
-
-Supported operations:
-  - tools/list    — Discover available tools
-  - tools/call    — Invoke a tool (Analyst query or Search)
-
-Authentication:
-  - OAuth 2.0 (recommended for production)
-  - Programmatic Access Token (PAT) for development/testing
-```
-
-</details>
-
----
-
-### Step 21 — Connect Fabric Data Agent to the Foundry Orchestrator
-
-1. In your Foundry project, go to your **SupplyChainOrchestrator** agent
-2. Click **Tools** > **+ Add tool**
-3. Select **Fabric** from the available integrations
-   - If Fabric appears as a connected service, select your workspace `SupplyChainDemo`
-   - Select the `sc_fabric_agent`
-4. Click **Add**
-
-> [!TIP]
-> **Alternative — A2A Protocol:** If direct Fabric integration is not available in your region, use the Agent-to-Agent (A2A) protocol:
-> 1. In **Tools** > **+ Add tool** > **A2A endpoint**
-> 2. Provide the Fabric Data Agent's endpoint URL
-> 3. Configure authentication (Entra ID)
-
----
-
-### Step 22 — Query Routing Rules
-
-The orchestrator instructions (`setup/10_foundry_instructions.md`) contain routing logic:
-
-| Query Topic | Routed To | Tool Used |
+| Tool | Type | Source |
 |---|---|---|
-| Suppliers, reliability scores | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="12"> Snowflake | snowflake-mcp-supplychain |
-| Products, categories | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="12"> Snowflake | snowflake-mcp-supplychain |
-| Inventory, stock levels, reorder points | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="12"> Snowflake | snowflake-mcp-supplychain |
-| Purchase orders, delays | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="12"> Snowflake | snowflake-mcp-supplychain |
-| Warehouses, inspections | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="12"> Snowflake | snowflake-mcp-supplychain |
-| Supplier emails | <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="12"> Snowflake | snowflake-mcp-supplychain |
-| Freight/shipping costs, carrier costs | <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="12"> Fabric | sc_fabric_agent |
-| Customer returns, complaints | <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="12"> Fabric | sc_fabric_agent |
-| Cross-platform analysis | Both | snowflake-mcp-supplychain + sc_fabric_agent |
+| **supply-chain-agent** | MCP Actions Integration | Snowflake MCP Server (from Step 13) |
+| **supply_chain_space_s3** | Knowledge Base | S3 Knowledge Base (from Step 12) |
+
+#### Add Instructions
+
+Click the **Instructions** field and paste the full content from `setup/10_quicksuite_instructions.md`.
+
+This file contains:
+- Detailed schema for both tools (tables, columns, row counts)
+- Routing rules for single-tool vs. cross-platform questions
+- Three-phase protocol for cross-platform queries (Rewrite → Call both → Combine)
+- Response formatting guidelines
+
+#### Save and Activate
+
+1. Review the configuration
+2. Click **Create** or **Save**
+3. The agent is now ready for testing in Phase 4
 
 ---
 
@@ -863,11 +620,11 @@ The orchestrator instructions (`setup/10_foundry_instructions.md`) contain routi
 
 ---
 
-### Step 23 — Test the Multi-Agent Orchestrator
+### Step 16 — Test the Multi-Agent Orchestrator
 
-In your Foundry agent's chat interface, test these queries:
+In the Quick Suite chat agent interface, test these queries:
 
-#### <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="16"> Snowflake-routed queries (via snowflake-mcp-supplychain)
+#### <img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="16"> Snowflake-routed queries (via supply-chain-agent)
 
 1. "Which suppliers have reliability scores below 0.7?"
 2. "What products are at risk of stockout in the next 5 days?"
@@ -875,7 +632,7 @@ In your Foundry agent's chat interface, test these queries:
 4. "Search supplier emails about pricing changes"
 5. "Show me warehouse inspection reports with Poor ratings"
 
-#### <img src="https://img.shields.io/badge/-742774?style=flat-square&logo=microsoft&logoColor=white" height="16"> Fabric-routed queries (via sc_fabric_agent)
+#### <img src="https://img.shields.io/badge/-569A31?style=flat-square&logo=amazons3&logoColor=white" height="16"> S3-routed queries (via supply_chain_space_s3)
 
 6. "Which carriers have the highest average shipping costs?"
 7. "What are the most common reasons for customer returns?"
@@ -885,51 +642,17 @@ In your Foundry agent's chat interface, test these queries:
 #### Cross-platform queries (both tools)
 
 10. "Which products with stockout risk have the most customer complaints?"
-    - *Expected: Agent calls Snowflake for inventory/stockout data, Fabric for customer returns, matches on product_id*
+    - *Expected: Agent calls Snowflake for inventory/stockout data, S3 KB for customer returns, matches on product_id*
 11. "Which suppliers produce products with the highest return rates?"
-    - *Expected: Agent calls Fabric for return counts by product_id AND Snowflake for supplier-product mapping*
+    - *Expected: Agent calls S3 KB for return counts by product_id AND Snowflake for supplier-product mapping*
 
 | Query Type | Tool | Data Source |
 |---|---|---|
-| Inventory, suppliers, POs | snowflake-mcp-supplychain | Snowflake |
-| Supplier emails, inspections | snowflake-mcp-supplychain | Snowflake |
-| Freight costs, carrier performance | sc_fabric_agent | Fabric |
-| Customer returns, complaints | sc_fabric_agent | Fabric |
-| Cross-platform | Both tools | Snowflake + Fabric |
-
----
-
-<div align="center">
-
-## Phase 5: Production Deployment (Optional)
-
-</div>
-
----
-
-### Step 24 — Expose via Microsoft Teams / Copilot
-
-1. In Foundry, go to your agent > **Deploy**
-2. Select **Microsoft 365 Copilot** or **Teams**
-3. Follow the Copilot Studio integration prompts
-4. Your team can now ask questions directly in Teams
-
-### Step 25 — API Access
-
-```bash
-# Authenticate
-AZURE_AI_AUTH_TOKEN=$(az account get-access-token \
-  --resource "https://ai.azure.com" --query accessToken -o tsv)
-
-# Query the orchestrator agent
-curl -X POST "https://<YOUR-FOUNDRY-RESOURCE>.services.ai.azure.com/api/projects/<PROJECT>/openai/v1/responses" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $AZURE_AI_AUTH_TOKEN" \
-  -d '{
-    "agent_reference": {"type": "agent_reference", "name": "SupplyChainOrchestrator"},
-    "input": [{"role": "user", "content": "Which suppliers are causing delivery delays and have the most customer complaints?"}]
-  }'
-```
+| Inventory, suppliers, POs | supply-chain-agent | Snowflake |
+| Supplier emails, inspections | supply-chain-agent | Snowflake |
+| Freight costs, carrier performance | supply_chain_space_s3 | Amazon S3 |
+| Customer returns, complaints | supply_chain_space_s3 | Amazon S3 |
+| Cross-platform | Both tools | Snowflake + S3 |
 
 ---
 
@@ -940,19 +663,19 @@ curl -X POST "https://<YOUR-FOUNDRY-RESOURCE>.services.ai.azure.com/api/projects
 
 | Category | Tables | Total Rows |
 |---|---|---|
-| Structured | SUPPLIERS, PRODUCTS, WAREHOUSES, INVENTORY, PURCHASE_ORDERS, SHIPMENTS, STORE_SALES | ~1,100 |
-| Semi-structured | SHIPMENT_UPDATES, IOT_SENSOR_LOGS, DELIVERY_TRACKING_EVENTS | ~160 |
-| Unstructured | SUPPLIER_EMAILS, LOGISTICS_INCIDENT_REPORTS, WAREHOUSE_INSPECTION_NOTES | 63 |
+| Structured | SUPPLIERS, PRODUCTS, WAREHOUSES, INVENTORY, PURCHASE_ORDERS | 640 |
+| Semi-structured | IOT_SENSOR_LOGS | 180 |
+| Unstructured | SUPPLIER_EMAILS, WAREHOUSE_INSPECTION_NOTES | 370 |
 
 </details>
 
 <details>
-<summary><b>Fabric Lakehouse Data</b> — via sc_fabric_agent</summary>
+<summary><b>Amazon S3 Knowledge Base</b> — via supply_chain_space_s3</summary>
 
-| Table | Rows | Key Data |
+| File | Rows | Key Data |
 |---|---|---|
-| `freight_costs` | 60 | Shipping costs with carrier, route, weight, on-time flag |
-| `customer_returns` | 40 | Customer returns with free-text complaint narratives |
+| `freight_costs.csv` | 60 | Shipping costs with carrier, route, weight, on-time flag |
+| `customer_returns.csv` | 40 | Customer returns with free-text complaint narratives |
 
 </details>
 
@@ -962,15 +685,17 @@ curl -X POST "https://<YOUR-FOUNDRY-RESOURCE>.services.ai.azure.com/api/projects
 
 | Issue | Solution |
 |---|---|
-| MCP tool call times out | Snowflake MCP non-streaming timeout is 50s. Simplify queries or increase warehouse size |
+| MCP tool call times out | Snowflake MCP non-streaming timeout is 50s. MCP operations in Quick Suite have a 60s timeout. Simplify queries or increase warehouse size |
 | OAuth token errors | Verify `OAUTH_CLIENT_ID` and secret. Ensure security integration is `ENABLED = TRUE` |
-| Fabric Data Agent returns no results | Check that tables are loaded in Lakehouse (not just in Files folder). Refresh the explorer |
-| Model not available in region | Switch to `East US 2` or `Sweden Central` for widest GPT-5.x availability |
-| Agent doesn't route correctly | Review instructions in `10_foundry_instructions.md` — ensure routing rules are explicit |
+| "Role ALL requested has been explicitly blocked" | Run `ALTER ACCOUNT SET OAUTH_ADD_PRIVILEGED_ROLES_TO_BLOCKED_LIST = FALSE` and set `BLOCKED_ROLES_LIST = ()` on the integration |
+| S3 knowledge base not indexed | Wait a few minutes after creation for indexing. Check that CSV files are in the correct S3 bucket |
+| Chat agent doesn't route correctly | Review instructions in `10_quicksuite_instructions.md` — ensure routing rules are explicit |
 | MCP hostname issues | Use hyphens (-) not underscores (_) in hostnames for MCP server connections |
 | Cortex Search returns no results | Wait 2–3 minutes after creating search services for indexing to complete |
 | Semi-structured queries fail | Ensure VARIANT columns are queried with path notation (e.g., `SENSOR_PAYLOAD:temperature`) |
-| Semantic view errors | Check that all 7 structured tables have data before creating the semantic view |
+| Semantic view errors | Check that all 5 structured tables have data before creating the semantic view |
+| OAuth redirect mismatch | Ensure the redirect URL in the Snowflake security integration matches the Quick Suite callback URI |
+| MCP tool list not refreshing | Tool lists remain static after initial registration in Quick Suite. Manually refresh actions to detect server-side changes |
 | IP not allowed (error 390420) | Add your IP to the Snowflake network policy: `ALTER NETWORK POLICY ... SET ALLOWED_IP_LIST = (...)` |
 
 ---
@@ -984,18 +709,19 @@ curl -X POST "https://<YOUR-FOUNDRY-RESOURCE>.services.ai.azure.com/api/projects
 ```sql
 DROP DATABASE IF EXISTS SUPPLY_CHAIN_DEMO;
 DROP WAREHOUSE IF EXISTS SUPPLY_CHAIN_WH;
-DROP SECURITY INTEGRATION IF EXISTS foundry_mcp_oauth;
+DROP SECURITY INTEGRATION IF EXISTS AMAZON_BEDROCK_MCP_OAUTH;
+ALTER ACCOUNT SET OAUTH_ADD_PRIVILEGED_ROLES_TO_BLOCKED_LIST = TRUE;
 ```
 
-**Fabric:**
-1. Delete the `sc_fabric_agent` data agent
-2. Delete the `SupplyChainLakehouse` lakehouse
-3. Delete the `SupplyChainDemo` workspace
+**Amazon S3:**
+1. Go to **S3** > select your bucket (e.g., `supply-chain-demo-data`)
+2. Delete all objects, then delete the bucket
 
-**AI Foundry:**
-1. Delete the `SupplyChainOrchestrator` agent
-2. Delete the model deployment
-3. Delete the project (if no longer needed)
+**Amazon Quick Suite:**
+1. Delete the `SupplyChainOrchestrator` chat agent (or remove tools from it)
+2. Delete the `snowflake-mcp-supply-chain` Actions integration
+3. Delete the `supply_chain_space_s3` knowledge base
+4. Delete any Spaces created for this demo
 
 </details>
 
@@ -1006,13 +732,13 @@ DROP SECURITY INTEGRATION IF EXISTS foundry_mcp_oauth;
 | Resource | Link |
 |---|---|
 | Snowflake Managed MCP Server | [docs.snowflake.com](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp) |
-| Snowflake QuickStart: AI Foundry + MCP | [snowflake.com](https://www.snowflake.com/en/developers/guides/getting-started-with-ai-foundry-and-the-snowflake-managed-mcp/) |
-| Microsoft Foundry Agent Quickstart | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code) |
-| Foundry: Connect to MCP Servers | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol) |
-| Create a Fabric Data Agent | [learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent) |
-| Create a Fabric Lakehouse | [learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/tutorial-build-lakehouse) |
-| AI Foundry + Snowflake Cortex Blog | [medium.com/snowflake](https://medium.com/snowflake/integrating-ai-foundry-with-snowflake-cortex-agents-55855c96211c) |
-| Foundry Model Region Availability | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) |
+| Snowflake Cortex Agent | [docs.snowflake.com](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agent) |
+| Snowflake OAuth for Custom Clients | [docs.snowflake.com](https://docs.snowflake.com/en/user-guide/oauth-custom) |
+| Amazon Quick Suite User Guide | [docs.aws.amazon.com](https://docs.aws.amazon.com/quicksuite/latest/userguide/what-is.html) |
+| Quick Suite MCP Integration | [docs.aws.amazon.com](https://docs.aws.amazon.com/quicksuite/latest/userguide/mcp-integration.html) |
+| Connect Quick Suite to Enterprise Apps via MCP | [aws.amazon.com/blogs](https://aws.amazon.com/blogs/machine-learning/connect-amazon-quick-suite-to-enterprise-apps-and-agents-with-mcp/) |
+| Amazon S3 User Guide | [docs.aws.amazon.com](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) |
+| Model Context Protocol | [modelcontextprotocol.io](https://modelcontextprotocol.io) |
 
 ---
 
@@ -1022,9 +748,7 @@ DROP SECURITY INTEGRATION IF EXISTS foundry_mcp_oauth;
 
 <a href="https://www.snowflake.com"><img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="40" alt="Snowflake"></a>
 &nbsp;&nbsp;&nbsp;
-<a href="https://ai.azure.com"><img src="https://img.shields.io/badge/Microsoft-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Microsoft Azure"></a>
-&nbsp;&nbsp;&nbsp;
-<a href="https://openai.com"><img src="https://cdn.simpleicons.org/openai/412991" width="40" alt="OpenAI"></a>
+<a href="https://aws.amazon.com/quick/"><img src="https://img.shields.io/badge/Amazon-Quick_Suite-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Amazon Quick Suite"></a>
 &nbsp;&nbsp;&nbsp;
 <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-Protocol-00ADD8?style=flat-square" alt="MCP"></a>
 

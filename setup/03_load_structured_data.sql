@@ -1,7 +1,7 @@
 /*=============================================================
   03 — Load Structured Data
   ~440 rows across 5 structured tables (Supply & Inventory Domain)
-  NOTE: SHIPMENTS and STORE_SALES belong to Fabric domain — loaded as CSV
+  NOTE: SHIPMENTS and STORE_SALES excluded — supplementary CSV data
 =============================================================*/
 
 USE DATABASE SUPPLY_CHAIN_DEMO;

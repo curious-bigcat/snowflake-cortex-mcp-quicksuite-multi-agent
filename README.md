@@ -2,20 +2,21 @@
 
 # Multi-Agent Orchestrator
 
-### Snowflake Cortex MCP + Microsoft AI Foundry + Fabric Data Agents
+### Snowflake Cortex MCP + Amazon S3 + Amazon Quick Suite
 
 [![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white)](https://www.snowflake.com)
-[![Microsoft Azure](https://img.shields.io/badge/Azure_AI_Foundry-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://ai.azure.com)
-[![Microsoft Fabric](https://img.shields.io/badge/Microsoft_Fabric-742774?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://fabric.microsoft.com)
+[![Amazon S3](https://img.shields.io/badge/Amazon_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white)](https://aws.amazon.com/s3/)
+[![Amazon Quick Suite](https://img.shields.io/badge/Amazon_Quick_Suite-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](https://aws.amazon.com/quick/)
 
 [![MCP Protocol](https://img.shields.io/badge/MCP-Model_Context_Protocol-00ADD8?style=flat-square)](https://modelcontextprotocol.io)
 [![Cortex Agent](https://img.shields.io/badge/Cortex-Agent_|_Analyst_|_Search-29B5E8?style=flat-square)](https://docs.snowflake.com/en/user-guide/snowflake-cortex)
+[![OAuth 2.0](https://img.shields.io/badge/Auth-OAuth_2.0-EB5424?style=flat-square&logo=auth0&logoColor=white)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
 ---
 
 **A multi-agent architecture that routes natural language queries across
-Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
+Snowflake and Amazon S3 through a unified Amazon Quick Suite agent.**
 
 [Full Setup Guide](setup/00_README.md)
 
@@ -27,72 +28,73 @@ Snowflake and Microsoft Fabric through a unified AI Foundry orchestrator.**
 
 ```
                     ┌─────────────────────────┐
-                    │   User (Teams / Web /    │
-                    │   Copilot / API)         │
+                    │   User (Quick Suite      │
+                    │   Chat / Dashboard)      │
                     └────────┬────────────────┘
                              │
                     ┌────────▼────────────────┐
-                    │  Microsoft AI Foundry    │
-                    │  Orchestrator Agent      │
+                    │  Amazon Quick Suite      │
+                    │  Chat Agent              │
+                    │  (Orchestrator)          │
                     └────┬──────────┬─────────┘
                          │          │
             ┌────────────▼──┐  ┌───▼─────────────┐
-            │  Snowflake    │  │  Fabric Data     │
-            │  MCP Server   │  │  Agent           │
-            │  (SSE)        │  │  (Lakehouse)     │
+            │  Snowflake    │  │  Amazon S3       │
+            │  MCP Server   │  │  Knowledge Base  │
+            │  (SSE+OAuth)  │  │                  │
             └───────┬───────┘  └───┬──────────────┘
                     │              │
         ┌───────────▼──┐    ┌─────▼────────────┐
-        │ Cortex Agent │    │ Lakehouse Tables  │
+        │ Cortex Agent │    │ S3 CSV Files      │
         │ - Analyst    │    │ - freight_costs   │
-        │ - Search x3  │    │ - customer_returns│
+        │ - Search x2  │    │ - customer_returns│
         └──────────────┘    └──────────────────┘
 ```
 
 ## How It Works
 
-The orchestrator uses two tools, each with different data. It picks the right tool based on the question.
+The Quick Suite chat agent uses two tools, each with different data. It picks the right tool based on the question.
 
 | Tool | Platform | Data |
 |---|---|---|
-| **snowflake-mcp-supplychain** | Snowflake | Suppliers, purchase orders, inventory, warehouses, supplier emails, inspection reports |
-| **sc_fabric_agent** | Microsoft Fabric | Freight/shipping costs, customer returns and complaints (unstructured text) |
+| **supply-chain-agent** | Snowflake (via MCP) | Suppliers, products, purchase orders, inventory, warehouses, supplier emails, inspection reports |
+| **supply_chain_space_s3** | Amazon S3 Knowledge Base | Freight/shipping costs (60 rows), customer returns and complaints (40 rows) |
 
-For questions that span both domains, the orchestrator calls both tools and combines the results.
+For questions that span both domains, the agent calls both tools and combines the results using `product_id` (1001-1050) as the join key.
 
 ## Repository Structure
 
 ```
 .
 ├── README.md                          # This file
-├── fabric_csv/                        # CSV files for Fabric Lakehouse
+├── S3_csvs/                           # CSV files for S3 Knowledge Base
 │   ├── freight_costs.csv              # Shipping cost records (60 rows)
 │   └── customer_returns.csv           # Customer returns with complaint text (40 rows)
 └── setup/
     ├── 00_README.md                   # Full setup guide (start here)
     ├── 01–09_*.sql                    # Snowflake setup scripts
-    └── 10_foundry_instructions.md     # AI Foundry orchestrator instructions
+    └── 10_quicksuite_instructions.md  # Quick Suite chat agent instructions
 ```
 
 ## Quick Start
 
 | Phase | Platform | What You Build |
 |:---:|---|---|
-| **1** | Snowflake | Database, tables, data, Cortex Search, Semantic View, Agent, MCP Server |
-| **2** | Microsoft Fabric | Workspace, Lakehouse, Delta tables, Fabric Data Agent |
-| **3** | AI Foundry | Orchestrator agent with MCP + Fabric tool wiring |
-| **4** | All | End-to-end testing |
+| **1** | Snowflake | Database, tables, data, Cortex Search, Semantic View, Agent, MCP Server + OAuth |
+| **2** | Amazon S3 + Quick Suite | S3 bucket, CSV upload, Quick Suite Knowledge Base |
+| **3** | Amazon Quick Suite | Chat Agent with Snowflake MCP + S3 Knowledge Base tools |
+| **4** | All | End-to-end testing across both platforms |
 
 See the **[Full Setup Guide](setup/00_README.md)** for step-by-step instructions.
 
 ## Sample Questions
 
-**Snowflake only:**
+**Snowflake only (via supply-chain-agent):**
 - "What products are at critical stockout risk?"
 - "Which suppliers have reliability scores below 0.7?"
 - "Search supplier emails about quality complaints"
 
-**Fabric only:**
+**S3 Knowledge Base only (via supply_chain_space_s3):**
 - "Which carriers have the highest average shipping costs?"
 - "What are the most common reasons for customer returns?"
 - "Show me customer complaints about defective products"
@@ -109,7 +111,7 @@ See the **[Full Setup Guide](setup/00_README.md)** for step-by-step instructions
 
 <a href="https://www.snowflake.com"><img src="https://cdn.simpleicons.org/snowflake/29B5E8" width="40" alt="Snowflake"></a>
 &nbsp;&nbsp;&nbsp;
-<a href="https://ai.azure.com"><img src="https://img.shields.io/badge/Microsoft-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Microsoft Azure"></a>
+<a href="https://aws.amazon.com/quick/"><img src="https://img.shields.io/badge/Amazon-Quick_Suite-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Amazon Quick Suite"></a>
 &nbsp;&nbsp;&nbsp;
 <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-Protocol-00ADD8?style=flat-square" alt="MCP"></a>
 
